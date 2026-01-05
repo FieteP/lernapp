@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klausur-Lern-App – Komplett</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --text:#1f2937;
+  --accent:#4f46e5;
+  --soft:#eef2ff;
+  --example:#ecfeff;
+}
+.dark {
+  --bg:#0f172a;
+  --card:#1e293b;
+  --text:#e5e7eb;
+  --accent:#818cf8;
+  --soft:#1e1b4b;
+  --example:#083344;
+}
+body {
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.8;
+  font-size:18px;
+  scroll-behavior:smooth;
+}
+section {max-width:900px;margin:auto;padding:20px;transition:all 0.3s ease;}
+.card {background:var(--card);border-radius:20px;padding:25px;margin-bottom:25px;box-shadow:0 10px 30px rgba(0,0,0,0.15);cursor:pointer;transition:transform 0.3s, box-shadow 0.3s;}
+.card:hover {transform:scale(1.02);box-shadow:0 15px 35px rgba(0,0,0,0.2);}
+h2{color:var(--accent);font-size:26px;}
+h3{margin-top:25px;font-size:20px;}
+h4{margin-top:18px;font-size:18px;}
+.example{background:var(--example);padding:18px;border-radius:14px;margin:15px 0;font-size:16px;white-space:pre-line;line-height:1.8;transition:all 0.3s;}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0;transition:all 0.3s;}
+.flow div{background:var(--soft);padding:10px 14px;border-radius:12px;font-weight:600;font-size:16px;transition:all 0.3s;}
+details{background:var(--soft);padding:14px;border-radius:12px;margin:15px 0;transition:max-height 0.5s ease, padding 0.3s;}
+details summary{cursor:pointer;font-weight:600;transition:color 0.3s;}
+details[open]{animation:fadeIn 0.4s ease forwards;}
+@keyframes fadeIn{from{opacity:0} to{opacity:1}}
+button{padding:12px 20px;border:none;border-radius:14px;font-weight:600;cursor:pointer;font-size:16px;margin-top:10px;transition:all 0.3s;}
+button:hover{background:var(--accent);color:white;transform:scale(1.05);}
+.quiz-container{background:var(--soft);padding:15px;border-radius:12px;margin:15px 0;transition:all 0.3s;}
+.quiz-question{cursor:pointer;color:var(--accent);transition:color 0.3s;}
+.quiz-question:hover{color:#2563eb;}
+.tab-bar{position:fixed;bottom:0;left:0;width:100%;display:flex;background:var(--card);border-top:1px solid #ccc;justify-content:space-around;padding:10px 0;box-shadow:0 -5px 15px rgba(0,0,0,0.1);transition:background 0.3s;}
+.tab-bar button{background:none;color:var(--text);font-size:16px;padding:10px 0;width:33%;font-weight:600;transition:color 0.3s;}
+.tab-bar button.active{color:var(--accent);}
+.hidden{display:none;}
+.bottom-space{height:160px;} 
+canvas{max-width:100%;margin-top:20px;}
+</style>
+</head>
+<body class="light">
+
+<!-- ===================== GESCHICHTE ===================== -->
+<section id="geschichteTab">
+<div class="card">
+<h2>🏛️ Preußische Reformen</h2>
+
+<h3>1️⃣ Ausgangslage Preußens vor 1806</h3>
+<ul>
+<li>Absolutistischer Staat → König entscheidet alles</li>
+<li>Ständegesellschaft:
+  <ul>
+    <li>Adel (Junker): Militär, Verwaltung, Großgrundbesitz</li>
+    <li>Bauern: unfrei, Frondienste, Abgaben</li>
+    <li>Bürgertum: kaum politischer Einfluss</li>
+  </ul>
+</li>
+<li>Wirtschaft agrarisch & rückständig</li>
+<li>Heer: starre Taktiken, Adelsprivilegien, wenig Motivation</li>
+</ul>
+<details><summary>❓ Warum war das ein Problem?</summary>
+<p>Preußen konnte mit modernen Staaten nicht mithalten → militärisch, wirtschaftlich & gesellschaftlich.</p>
+</details>
+
+<h3>2️⃣ Ursachen der Reformen</h3>
+<ul>
+<li>Militärische Unterlegenheit</li>
+<li>Rückständige Wirtschaftsordnung</li>
+<li>Fehlende Chancengleichheit</li>
+<li>Ideen der Aufklärung: Vernunft, Leistung statt Geburt, Gleichheit vor dem Gesetz</li>
+</ul>
+
+<h3>3️⃣ Anlass (1806)</h3>
+<div class="example">Niederlage bei Jena & Auerstedt → Reformzwang</div>
+
+<h3>4️⃣ Reformbereiche</h3>
+<h4>🧑‍🌾 Bauernreform (Stein)</h4>
+<ul>
+<li>Oktoberedikt 1807 → Aufhebung Erbuntertänigkeit</li>
+<li>Bauern dürfen Land besitzen</li>
+</ul>
+<details><summary>Warum wichtig?</summary>
+<p>Motivation, Eigenverantwortung, höhere Produktivität → moderner Staat braucht freie Menschen.</p>
+</details>
+
+<h4>🏛️ Verwaltungsreform</h4>
+<ul><li>Städteordnung → Selbstverwaltung</li></ul>
+
+<h4>🏭 Wirtschaftsreformen (Hardenberg)</h4>
+<ul><li>Gewerbefreiheit</li><li>Freier Arbeitsmarkt</li><li>Abschaffung von Zünften</li></ul>
+
+<h4>⚔️ Heeresreform (Scharnhorst & Gneisenau)</h4>
+<ul><li>Allgemeine Wehrpflicht</li><li>Abschaffung Standesprivilegien im Heer</li><li>Leistungsprinzip</li></ul>
+
+<h4>🎓 Bildungsreform (Humboldt)</h4>
+<ul><li>Humanistisches Bildungsideal</li><li>Allgemeine Menschenbildung</li><li>Gründung Universität Berlin</li></ul>
+
+<h3>5️⃣ Ergebnisse & Grenzen</h3>
+<ul>
+<li>Modernisierung des Staates</li>
+<li>Leistungsprinzip statt Geburt</li>
+<li>Grundlage Nationalstaat</li>
+<li>Adel behält Macht, Bauern oft verschuldet</li>
+<li>Keine demokratische Mitbestimmung</li>
+</ul>
+
+<h3>6️⃣ Bewertung</h3>
+<div class="example">Modernisierend & notwendig, aber unvollständig, von oben durchgeführt.</div>
+
+<h2>🌍 Äußere Einflüsse</h2>
+<ul>
+<li>Französische Revolution: Freiheit, Gleichheit, Rechtsgleichheit</li>
+<li>Napoleon: Militärischer Druck, Reformzwang</li>
+<li>England: Industrialisierung, Wirtschaftsliberalismus</li>
+<li>Amerika: Verfassung, Bürgerrechte</li>
+</ul>
+
+<h3>‎ </h3>
+</section>
+
+<!-- ===================== MATHE ===================== -->
+<section id="matheTab" class="hidden">
+<div class="card">
+<h2>📐 Analysis – Vollständig & Animiert</h2>
+
+<h3>1️⃣ Grenzwerte</h3>
+<ul>
+<li><b>Grenzwert an einer Stelle:</b> Limes von links und rechts gleich → Wert existiert</li>
+<li><b>Grenzwert im Unendlichen:</b> Verhalten der Funktion für x→∞ oder x→-∞</li>
+<li>Höchste Potenz bei Bruchfunktionen entscheidet über Grenzwert</li>
+</ul>
+<details><summary>💡 Beispiel Grenzwert im Unendlichen</summary>
+<div class="example">f(x) = (3x² + 2x)/x²
+Schritt 1: x² ausklammern → (3 + 2/x)
+Schritt 2: x→∞ → 2/x → 0
+<b>Grenzwert = 3</b></div>
+</details>
+
+<h3>2️⃣ Stetigkeit & Differenzierbarkeit</h3>
+<ul>
+<li><b>Stetig:</b> Kein Sprung, Grenzwert = Funktionswert</li>
+<li><b>Differenzierbar:</b> Ableitung existiert, kein Knick</li>
+<li>Merksatz: Differenzierbar ⇒ stetig, aber nicht umgekehrt</li>
+</ul>
+
+<h3>3️⃣ Differenzen- & Differentialquotient</h3>
+<details><summary>💡 Beispiel Differenzenquotient</summary>
+<div class="example">f(x)=x², Punkte: x₀=1, x₁=3
+Δy = f(3)-f(1)=9-1=8
+Δx = 3-1=2
+Differenzenquotient = Δy/Δx = 8/2 = 4</div>
+</details>
+
+<h3>4️⃣ Ableitungen</h3>
+<ul>
+<li>Potenzregel: d/dx[xⁿ] = n*xⁿ⁻¹</li>
+<li>Faktorregel: d/dx[c*f(x)] = c*f'(x)</li>
+<li>Summenregel: d/dx[f(x)+g(x)] = f'(x)+g'(x)</li>
+</ul>
+<details><summary>💡 Beispiel Ableitung</summary>
+<div class="example">f(x)=3x²+5x
+f'(x)=6x+5</div>
+</details>
+
+<h3>5️⃣ Tangentengleichung</h3>
+<details><summary>💡 Beispiel Tangente</summary>
+<div class="example">f(x)=2x²+3x, x₀=1
+Schritt 1: f'(x)=4x+3 → f'(1)=7
+Schritt 2: f(1)=5
+Schritt 3: Tangentengleichung: y=7*(x-1)+5 → y=7x-2</div>
+</details>
+
+<h3>6️⃣ Nullstellen</h3>
+<details><summary>💡 Beispiel Nullstellen</summary>
+<div class="example">f(x)=x²-5x+6
+Schritt 1: Faktoren zerlegen: (x-2)(x-3)=0
+Schritt 2: Nullstellen: x₁=2, x₂=3</div>
+</details>
+
+<h3>7️⃣ Graphische Darstellung + Animierte Mini-Graphen</h3>
+<canvas id="graphMathe" height="220"></canvas>
+
+<h3>‎ </h3>
+
+</section>
+
+<!-- ===================== TAB BAR ===================== -->
+<div class="tab-bar">
+<button class="active" onclick="switchTab('geschichteTab', this)">Geschichte</button>
+<button onclick="switchTab('matheTab', this)">Mathe</button>
+<button onclick="toggleDarkMode()">🌙</button>
+</div>
+
+<script>
+// Tabs & Dark Mode
+function switchTab(tabId, btn){
+  document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(tabId).classList.remove('hidden');
+  document.querySelectorAll('.tab-bar button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function toggleDarkMode(){document.body.classList.toggle('dark');}
+
+// Mathe Graph (Animiert)
+const ctx = document.getElementById('graphMathe').getContext('2d');
+new Chart(ctx,{
+type:'line',
+data:{
+labels:[-5,-4,-3,-2,-1,0,1,2,3,4,5],
+datasets:[
+{label:'f(x)=x²',data:[25,16,9,4,1,0,1,4,9,16,25],borderColor:'#4f46e5',fill:false},
+{label:"f'(x)=2x",data:[-10,-8,-6,-4,-2,0,2,4,6,8,10],borderColor:'#ff4b4b',fill:false}
+]
+},
+options:{responsive:true,animation:{duration:1000}}
+});
+</script>
+</body>
+</html>
